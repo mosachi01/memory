@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <title>طلب ميموار - تسجيل الطلبات</title>
+  <style>
+    :root {
+      --primary: #7e22ce;
+      --primary-light: #a855f7;
+      --primary-dark: #6b21a8;
+      --secondary: #10b981;
+      --muted: #9ca3af;
+      --light: #f9fafb;
+      --dark: #111827;
+      --darker: #0f172a;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --border: rgba(255, 255, 255, 0.1);
+      --success: #10b981;
+      --error: #ef4444;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.2);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, var(--darker), #1e293b);
+      color: var(--light);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background-attachment: fixed;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo {
+      width: 80px;
+      height: 80px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 32px;
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin: 0;
+      background: linear-gradient(to right, var(--primary-light), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    p.lead {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+
+    .main-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 360px;
+      gap: 25px;
+    }
+
+    @media (max-width: 900px) {
+      form {
+        grid-template-columns: 1fr;
+      }
+      .side {
+        order: -1;
+      }
+    }
+
+    .form-section {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+      color: #cfe3ff;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    textarea,
+    input[type="date"] {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border);
+      color: var(--light);
+      font-size: 15px;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    input[type="tel"]:focus,
+    textarea:focus,
+    input[type="date"]:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.2);
+    }
+
+    /* تحسين مظهر الـ select */
+    select {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.2);
+      border: 1px solid var(--border);
+      color: var(--light);
+      font-size: 15px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%23a855f7' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: left 16px center;
+      background-size: 16px;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(126, 34, 206, 0.2);
+    }
+
+    /* إصلاح عرض قائمة الخيارات للأسفل */
+    option {
+      color: #0f172a;
+      background-color: white;
+      padding: 10px;
+      direction: rtl;
+    }
+
+    textarea {
+      min-height: 160px;
+      resize: vertical;
+    }
+
+    .row {
+      display: flex;
+      gap: 16px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 16px;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      transform: translateY(-2px);
+      box-shadow: 0 6px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      flex: 1;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--light);
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .success, .error {
+      display: none;
+      padding: 15px;
+      border-radius: 12px;
+      margin-top: 15px;
+      font-weight: 500;
+      text-align: center;
+    }
+
+    .success {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--success);
+      border: 1px solid var(--success);
+    }
+
+    .error {
+      background: rgba(239, 68, 68, 0.15);
+      color: var(--error);
+      border: 1px solid var(--error);
+    }
+
+    .side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .info-card, .tips-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .info-card h3, .tips-card h4 {
+      margin: 0 0 12px 0;
+      color: var(--light);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .contact-details {
+      flex: 1;
+    }
+
+    .contact-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .contact-link {
+      color: var(--primary-light);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .contact-link:hover {
+      color: var(--primary);
+    }
+
+    .tips-card ul {
+      padding-right: 20px;
+      color: var(--muted);
+    }
+
+    .tips-card li {
+      margin-bottom: 8px;
+    }
+    
+    /* تحسينات إضافية للاحترافية */
+    .form-group {
+      position: relative;
+    }
+    
+    .required::after {
+      content: "*";
+      color: var(--error);
+      margin-right: 4px;
+    }
+    
+    .loading {
+      display: none;
+      text-align: center;
+      padding: 10px;
+    }
+    
+    .spinner {
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      border-top: 2px solid var(--primary-light);
+      width: 20px;
+      height: 20px;
+      animation: spin 1s linear infinite;
+      display: inline-block;
+      margin-left: 10px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    
+    .form-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    
+    .form-header-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: rgba(126, 34, 206, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+    
+    .form-header-text h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 600;
+    }
+    
+    .form-header-text p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>طلب ميموار</h1>
+        <p class="lead">املأ النموذج أدناه وسنتواصل معك مباشرة لترتيب التفاصيل والسعر.</p>
+      </div>
+    </header>
+
+    <section class="main-card">
+      <form id="orderForm" action="https://formspree.io/f/meorvpgl" method="POST">
+        <input type="hidden" name="_replyto" id="hiddenReplyTo">
+        
+        <div class="form-section">
+          <div class="form-header">
+            <div class="form-header-icon"><i class="fa-regular fa-pen-to-square"></i></div>
+            <div class="form-header-text">
+              <h2>تفاصيل الطلب</h2>
+              <p>يرجى تعبئة جميع الحقول المطلوبة</p>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label for="fullname" class="required">الاسم الكامل</label>
+            <input id="fullname" name="fullname" type="text" placeholder="أدخل اسمك الكامل" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email" class="required">البريد الإلكتروني</label>
+            <input id="email" name="email" type="email" placeholder="example@mail.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="phone" class="required">رقم الهاتف (واتساب/تيلغرام)</label>
+            <input id="phone" name="phone" type="tel" placeholder="+213 5x xxx xxxx" required>
+          </div>
+
+          <div class="row">
+            <div class="form-group">
+              <label for="wilaya" class="required">اختر الولاية</label>
+              <select id="wilaya" name="wilaya" required>
+                <option value="">-- الولاية --</option>
+                <option>أدرار</option>
+                <option>الشلف</option>
+                <option>الأغواط</option>
+                <option>أم البواقي</option>
+                <option>باتنة</option>
+                <option>بجاية</option>
+                <option>بسكرة</option>
+                <option>بشار</option>
+                <option>البليدة</option>
+                <option>البويرة</option>
+                <option>تمنراست</option>
+                <option>تبسة</option>
+                <option>تلمسان</option>
+                <option>تيارت</option>
+                <option>تيزي وزو</option>
+                <option>الجزائر</option>
+                <option>الجلفة</option>
+                <option>جيجل</option>
+                <option>سطيف</option>
+                <option>سعيدة</option>
+                <option>سكيكدة</option>
+                <option>سيدي بلعباس</option>
+                <option>عنابة</option>
+                <option>قالمة</option>
+                <option>قسنطينة</option>
+                <option>المدية</option>
+                <option>مستغانم</option>
+                <option>المسيلة</option>
+                <option>معسكر</option>
+                <option>ورقلة</option>
+                <option>وهران</option>
+                <option>البيض</option>
+                <option>إليزي</option>
+                <option>برج بوعريريج</option>
+                <option>بومرداس</option>
+                <option>الطارف</option>
+                <option>تندوف</option>
+                <option>تيسمسيلت</option>
+                <option>الوادي</option>
+                <option>خنشلة</option>
+                <option>سوق أهراس</option>
+                <option>تيبازة</option>
+                <option>ميلة</option>
+                <option>عين الدفلى</option>
+                <option>النعامة</option>
+                <option>عين تموشنت</option>
+                <option>غرداية</option>
+                <option>غليزان</option>
+                <option>تيميمون</option>
+                <option>برج باجي مختار</option>
+                <option>أولاد جلال</option>
+                <option>بني عباس</option>
+                <option>إن صالح</option>
+                <option>إن قزام</option>
+                <option>توقرت</option>
+                <option>جانت</option>
+                <option>المغير</option>
+                <option>المنيعة</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="degree" class="required">الدرجة المطلوبة</label>
+              <select id="degree" name="degree" required>
+                <option value="">-- الدرجة --</option>
+                <option>ليسانس</option>
+                <option>ماستر</option>
+                <option>دكتوراه</option>
+                <option>مقال/بحث مصغر</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="title" class="required">عنوان الميموار</label>
+            <input id="title" name="title" type="text" placeholder="ضع عنوان البحث أو فكرة مختصرة" required>
+          </div>
+
+          <div class="form-group">
+            <label for="deadline" class="required">تاريخ التسليم المطلوب</label>
+            <input id="deadline" name="deadline" type="date" required>
+          </div>
+
+          <div class="form-group">
+            <label for="details">تفاصيل إضافية</label>
+            <textarea id="details" name="details" placeholder="اكتب أي تعليمات إضافية هنا (منهجية، عدد الصفحات...)"></textarea>
+          </div>
+
+          <div class="row">
+            <button type="submit" class="btn btn-primary" id="submitBtn">
+              <span>إرسال الطلب</span>
+              <div class="spinner" id="submitSpinner"></div>
+            </button>
+            <button type="button" class="btn btn-secondary" id="clearBtn">مسح الحقول</button>
+          </div>
+
+          <div class="loading" id="loadingBox">
+            <span>جاري إرسال الطلب...</span>
+            <div class="spinner"></div>
+          </div>
+          
+          <div class="success" id="successBox">تم إرسال الطلب بنجاح! سنتواصل معك قريبًا.</div>
+          <div class="error" id="errorBox">حدث خطأ. يرجى التحقق من البيانات والمحاولة مرة أخرى.</div>
+        </div>
+
+        <aside class="side">
+          <div class="info-card">
+            <h3>معلومات التواصل</h3>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
+              <div class="contact-details">
+                <div class="contact-label">الهاتف</div>
+                <a class="contact-link" href="tel:+213555555555">+213667835752</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-brands fa-telegram"></i></div>
+              <div class="contact-details">
+                <div class="contact-label">تيلغرام</div>
+                <a class="contact-link" href="https://t.me/kiti12345w" target="_blank">Telegram</a>
+              </div>
+            </div>
+            <div class="contact-item">
+              <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="contact-details">
+                <div class="contact-label">البريد الإلكتروني</div>
+                <a class="contact-link" href="mailto:mimolamafia440@gmail.com">Gmail</a>
+              </div>
+            </div>
+            <p class="muted" style="margin-top: 15px; font-size: 12px;">
+              ملاحظة: سيتم إرسال تفاصيل طلبك مباشرة إلى بريدنا الإلكتروني.
+            </p>
+          </div>
+
+          <div class="tips-card">
+            <h4>نصائح لطلب مفصل</h4>
+            <ul>
+              <li>حدد سؤال بحث واضح.</li>
+              <li>اذكر نوع المنهجية (نوعية/كمية) إن أمكن.</li>
+              <li>قدّر عدد الصفحات المطلوبة.</li>
+              <li>أرفق مراجع أولية إن وُجدت.</li>
+            </ul>
+          </div>
+        </aside>
+      </form>
+
+      <div class="footer">
+        <div>© 2025 - walid | خدمة كتابة الميموا</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const form = document.getElementById('orderForm');
+    const successBox = document.getElementById('successBox');
+    const errorBox = document.getElementById('errorBox');
+    const loadingBox = document.getElementById('loadingBox');
+    const clearBtn = document.getElementById('clearBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const submitSpinner = document.getElementById('submitSpinner');
+    const emailInput = document.getElementById('email');
+    const hiddenReplyTo = document.getElementById('hiddenReplyTo');
+
+    // تحديث الحقل المخفي عند إدخال البريد الإلكتروني
+    emailInput.addEventListener('input', function() {
+        hiddenReplyTo.value = this.value;
+    });
+
+    clearBtn.addEventListener('click', () => {
+        form.reset();
+        successBox.style.display = 'none';
+        errorBox.style.display = 'none';
+        loadingBox.style.display = 'none';
+        hiddenReplyTo.value = '';
+    });
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        successBox.style.display = 'none';
+        errorBox.style.display = 'none';
+        loadingBox.style.display = 'block';
+        submitSpinner.style.display = 'inline-block';
+        submitBtn.disabled = true;
+
+        // التحقق من صحة النموذج يدويًا
+        if (!form.checkValidity()) {
+            errorBox.textContent = 'يرجى ملء جميع الحقول المطلوبة بشكل صحيح.';
+            errorBox.style.display = 'block';
+            loadingBox.style.display = 'none';
+            submitSpinner.style.display = 'none';
+            submitBtn.disabled = false;
+            return;
+        }
+
+        const formData = new FormData(form);
+
+        try {
+            const response = await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: {
+                    'Accept': 'application/json',
+                },
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                successBox.style.display = 'block';
+                form.reset();
+                hiddenReplyTo.value = '';
+            } else {
+                errorBox.textContent = data.error || 'فشل الإرسال. يرجى المحاولة لاحقًا.';
+                errorBox.style.display = 'block';
+                console.error('Formspree Error:', data);
+            }
+        } catch (err) {
+            errorBox.textContent = 'خطأ في الاتصال. يرجى التحقق من الشبكة.';
+            errorBox.style.display = 'block';
+            console.error('Network Error:', err);
+        } finally {
+            loadingBox.style.display = 'none';
+            submitSpinner.style.display = 'none';
+            submitBtn.disabled = false;
+        }
+    });
+  </script>
+</body>
+</html>
